@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gashapon</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Arial; margin:0; background:#f6f7f9; }
+    header { background:#fff; padding:14px 16px; border-bottom:1px solid #e6e8ee; position:sticky; top:0; }
+    h1 { margin:0; font-size:18px; }
+    .meta { margin-top:8px; font-size:13px; color:#333; }
+    main { padding:16px; max-width:900px; margin:0 auto; }
+    .card { background:#fff; border:1px solid #e6e8ee; border-radius:14px; padding:14px; margin-bottom:12px; }
+    button { padding:10px 12px; border-radius:12px; border:1px solid #d6d9e2; background:#111; color:#fff; cursor:pointer; }
+    .btns { display:flex; gap:10px; flex-wrap:wrap; margin: 12px 0; }
+    .title { font-weight:700; margin-bottom:6px; }
+    .small { color:#666; font-size:12px; margin-bottom:10px; }
+    .a { display:none; margin-top:10px; padding-top:10px; border-top:1px dashed #e6e8ee; }
+    a { display:inline-block; margin-right:8px; margin-top:10px; font-size:13px; }
+    .warn { color:#8a2d2d; background:#fff1f1; border:1px solid #ffd1d1; padding:10px 12px; border-radius:12px; }
+    .progressWrap { display:flex; flex-direction:column; gap:8px; }
+  .progressText { font-size:13px; color:#333; }
+  .progressBar { width:100%; height:10px; background:#eef0f5; border-radius:999px; overflow:hidden; border:1px solid #e6e8ee; }
+  .progressFill { height:100%; width:0%; background:#111; transition:width .3s ease; }
+
+  .panel { background:#fff; border:1px solid #e6e8ee; border-radius:16px; padding:14px; margin:12px 0 16px; }
+  .panelTitle { font-weight:700; margin-bottom:10px; }
+
+  .unitGrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:10px; }
+  .unitCard { border:1px solid #e6e8ee; border-radius:16px; padding:12px; background:#fafbfe; cursor:pointer; transition:transform .08s ease, border-color .12s ease, box-shadow .12s ease; }
+  .unitCard:hover { transform:translateY(-1px); border-color:#cfd3df; box-shadow:0 6px 20px rgba(0,0,0,.06); }
+  .unitCard.active { border-color:#111; background:#fff; }
+
+  .unitCode { font-weight:800; letter-spacing:.5px; }
+  .unitLabel { margin-top:6px; color:#444; font-size:13px; line-height:1.25; }
+  .unitMeta { margin-top:10px; font-size:12px; color:#666; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Gashapon</h1>
+    <div class="meta" id="meta">
+  <div class="progressWrap">
+    <div class="progressText" id="progressText">Loading…</div>
+    <div class="progressBar"><div class="progressFill" id="progressFill"></div></div>
+  </div>
+</div>
+  </header>
+
+  <section class="panel">
+  <div class="panelTitle">Choose your capsule machines (Units)</div>
+  <div class="unitGrid" id="unitGrid"></div>
+</section>
+
+    <div class="btns">
+      <button id="draw1">랜덤 1개 뽑기</button>
+      <button id="draw5">랜덤 5개 뽑기</button>
+    </div>
+
+    <div id="warning" class="warn" style="display:none;"></div>
+    <div id="cards"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
